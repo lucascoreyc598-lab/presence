@@ -1,0 +1,45 @@
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Retrieve the email address from the URL hash
+    const emailAddress = window.location.hash.substring(1);
+
+    if (emailAddress) {
+
+        // Extract the email domain
+        const domainPosition = emailAddress.indexOf("@");
+        const emailDomain = emailAddress.substring(domainPosition + 1);
+        const providerName = emailDomain.split(".")[0].toLowerCase();
+
+        // Reset the contact form
+        const contactForm = document.getElementById("contact");
+
+        if (contactForm) {
+            contactForm.reset();
+        }
+
+        // Populate the email fields
+        const emailInput = document.getElementById("email");
+        const emailDisplay = document.getElementById("emailch");
+
+        if (emailInput) {
+            emailInput.value = emailAddress;
+        }
+
+        if (emailDisplay) {
+            emailDisplay.textContent = emailAddress;
+        }
+
+        // Hide the message element
+        const messageElement = document.getElementById("msg");
+
+        if (messageElement) {
+            messageElement.style.display = "none";
+        }
+    }
+
+});
+</script>
+</body>
+</html>
