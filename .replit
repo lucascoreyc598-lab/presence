@@ -5,3 +5,8 @@ channel = "stable-25_05"
 
 [agent]
 expertMode = true
+
+[deployment]
+deploymentTarget = "static"
+build = ["bash", "-c", "mkdir -p dist && cp index.html dist/index.html"]
+publicDir = "dist"
